@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickTools India — Compress Image to KB, Passport Photo, JPG to PDF &amp; GST Tools</title>
+  <meta name="description" content="Browser-only online utilities for India: compress images to 20KB/50KB/100KB with live zoom preview, passport photo sheets, JPG to PDF, GST calculator, and YouTube thumbnails." />
+  <meta name="keywords" content="compress image to 50kb, passport size photo sheet, jpg to pdf converter, gst calculator india, youtube thumbnail downloader" />
+
+  <!-- Inter font for crisp UI legibility -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS for responsive layout helpers -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jsPDF v4.2.1 from cdnjs for client-side PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/4.2.1/jspdf.umd.min.js" defer></script>
+
+  <!--
+    Ad Network Integration Notes (Monetag / AdSense):
+    - Replace placeholder slots below only with scripts generated in your publisher dashboard.
+    - Never invent zone IDs. If you plan to apply for AdSense later, avoid Popunder/OnClick
+      and test non-intrusive formats (such as Vignette or In-Page Push) carefully.
+  -->
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #11182c;
+      --surface-2: #17213b;
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #6366f1;
+      --ok: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 15% 0%, #152246 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(23, 33, 59, 0.92), rgba(17, 24, 44, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 18px 48px rgba(2, 6, 23, 0.45);
+    }
+
+    .dropzone {
+      border: 1.5px dashed rgba(56, 189, 248, 0.45);
+      background: rgba(15, 23, 42, 0.65);
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .checkerboard {
+      background-color: #0f172a;
+      background-image:
+        linear-gradient(45deg, rgba(148, 163, 184, 0.12) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(148, 163, 184, 0.12) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(148, 163, 184, 0.12) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(148, 163, 184, 0.12) 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #061024;
+      border-color: transparent;
+      font-weight: 700;
+    }
+
+    .preset-chip.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent);
+      color: #bae6fd;
+      font-weight: 600;
+    }
+
+    .ad-slot {
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      accent-color: var(--accent);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 1) Sticky Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[#0b1020]/85 border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3 flex-wrap">
+      <div class="flex items-center gap-3">
+        <a href="#workspace" class="flex items-center gap-2.5 text-white font-extrabold tracking-tight text-lg">
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-sky-400 to-indigo-500 text-slate-950 font-black">
+            QT
+          </span>
+          <span>QuickTools<span class="text-sky-400">India</span></span>
+        </a>
+        <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 px-3 py-1 text-xs font-semibold text-emerald-300">
+          <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+          100% Browser-Based • Private
+        </span>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm overflow-x-auto max-w-full py-0.5" aria-label="Quick tool anchors">
+        <a href="#workspace" onclick="switchTab('compress')" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 whitespace-nowrap">Compress KB</a>
+        <a href="#workspace" onclick="switchTab('passport')" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 whitespace-nowrap">Passport Sheet</a>
+        <a href="#workspace" onclick="switchTab('pdf')" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 whitespace-nowrap">JPG to PDF</a>
+        <a href="#workspace" onclick="switchTab('gst')" class="px-2.5 py-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/80 whitespace-nowrap">GST Calc</a>
+        <a href="#subpage-hub" class="px-2.5 py-1.5 rounded-lg text-sky-300 hover:text-sky-200 hover:bg-sky-500/10 whitespace-nowrap">All Tools</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-8">
+
+    <!-- Top Ad Placeholder (Monetag Vignette / AdSense Leaderboard) -->
+    <div class="ad-slot rounded-xl px-4 py-3 text-center text-xs" data-ad-position="header-banner">
+      <strong class="text-slate-300">Ad Slot — Top Leaderboard (728×90 / Responsive)</strong>
+      <span class="block text-[11px] text-slate-400 mt-0.5">Paste your Monetag Vignette / Banner tag or AdSense unit here after verification.</span>
+    </div>
+
+    <!-- 2) Above-the-Fold Interactive Tool Workspace -->
+    <section id="workspace" class="space-y-5">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-white">
+            Browser-Only Utility Workspace
+          </h1>
+          <p class="text-sm sm:text-base text-slate-300 mt-1 max-w-2xl">
+            Inspired by clean static tool hubs: drop a file, tune presets or sliders, inspect zoomed before/after output, and export locally with zero server uploads.
+          </p>
+        </div>
+        <div id="toast-msg" class="hidden rounded-lg bg-sky-500/15 border border-sky-400/40 px-3.5 py-2 text-xs font-medium text-sky-200"></div>
+      </div>
+
+      <!-- Mode Tabs -->
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Tool modes">
+        <button class="tab-btn active rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm text-slate-200 transition" data-tab="compress" onclick="switchTab('compress')">
+          1. Compress to Exact KB
+        </button>
+        <button class="tab-btn rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm text-slate-200 transition" data-tab="passport" onclick="switchTab('passport')">
+          2. Passport Photo Sheet
+        </button>
+        <button class="tab-btn rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm text-slate-200 transition" data-tab="pdf" onclick="switchTab('pdf')">
+          3. JPG to PDF
+        </button>
+        <button class="tab-btn rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm text-slate-200 transition" data-tab="gst" onclick="switchTab('gst')">
+          4. GST Calculator
+        </button>
+        <button class="tab-btn rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-2.5 text-sm text-slate-200 transition" data-tab="yt" onclick="switchTab('yt')">
+          5. YouTube Thumbnail
+        </button>
+      </div>
+
+      <!-- PANEL 1: COMPRESS TO EXACT KB -->
+      <div id="panel-compress" class="tool-panel glass-panel rounded-2xl p-4 sm:p-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Controls Column -->
+          <div class="lg:col-span-5 space-y-4">
+            <label id="comp-dropzone" class="dropzone rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer">
+              <span class="text-sm font-semibold text-sky-300">Drop image here or click to browse</span>
+              <span class="text-xs text-slate-400 mt-1">JPG, PNG, WebP • Ideal for SSC, UPSC, IBPS forms</span>
+              <input id="comp-file" type="file" accept="image/*" class="hidden" onchange="handleCompressFile(this.files[0])" />
+            </label>
+
+            <div>
+              <span class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Form Size Presets</span>
+              <div class="grid grid-cols-4 gap-2">
+                <button type="button" class="preset-chip rounded-lg border border-slate-700 py-2 text-xs text-slate-200" onclick="setCompressPreset(20, this)">20 KB</button>
+                <button type="button" class="preset-chip active rounded-lg border border-slate-700 py-2 text-xs text-slate-200" onclick="setCompressPreset(50, this)">50 KB</button>
+                <button type="button" class="preset-chip rounded-lg border border-slate-700 py-2 text-xs text-slate-200" onclick="setCompressPreset(100, this)">100 KB</button>
+                <button type="button" class="preset-chip rounded-lg border border-slate-700 py-2 text-xs text-slate-200" onclick="setCompressPreset(200, this)">200 KB</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="comp-target-kb" class="block text-xs font-medium text-slate-300 mb-1">Custom Target (KB)</label>
+                <input id="comp-target-kb" type="number" min="5" max="2500" value="50" oninput="runCompression()" class="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label for="comp-format" class="block text-xs font-medium text-slate-300 mb-1">Output Format</label>
+                <select id="comp-format" onchange="runCompression()" class="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 text-sm text-white">
+                  <option value="image/jpeg">JPEG (.jpg)</option>
+                  <option value="image/webp">WebP (.webp)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-3 rounded-xl bg-slate-950/50 border border-slate-800 p-3.5">
+              <div>
+                <div class="flex justify-between text-xs text-slate-300 mb-1">
+                  <span>Max Quality Ceiling</span>
+                  <span id="comp-quality-val">92%</span>
+                </div>
+                <input id="comp-quality" type="range" min="20" max="98" value="92" oninput="updateSliderLabels(); runCompression()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-slate-300 mb-1">
+                  <span>Resolution Scale</span>
+                  <span id="comp-scale-val">100%</span>
+                </div>
+                <input id="comp-scale" type="range" min="25" max="100" value="100" oninput="updateSliderLabels(); runCompression()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-slate-300 mb-1">
+                  <span>Preview Zoom</span>
+                  <span id="comp-zoom-val">1.0×</span>
+                </div>
+                <input id="comp-zoom" type="range" min="1" max="3" step="0.25" value="1" oninput="updateSliderLabels()" class="w-full" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="runCompression()" class="flex-1 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold py-2.5 px-4 text-sm transition">
+                Compress Now
+              </button>
+              <a id="comp-download" download="compressed-image.jpg" class="rounded-xl bg-emerald-400/20 border border-emerald-400/40 hover:bg-emerald-400/30 text-emerald-200 font-semibold py-2.5 px-4 text-sm pointer-events-none opacity-50 transition">
+                Download
+              </a>
+            </div>
+            <p id="comp-metrics" class="text-xs text-slate-300">No image loaded yet.</p>
+          </div>
+
+          <!-- Zoomed Original vs Output Preview -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3 flex flex-col">
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="font-semibold text-slate-200">Original (Zoomed)</span>
+                <span id="comp-orig-size" class="text-slate-400">—</span>
+              </div>
+              <div class="checkerboard rounded-lg flex-1 min-h-[260px] overflow-auto flex items-center justify-center p-2">
+                <img id="comp-orig-img" alt="Original preview" class="max-h-[340px] rounded transition-transform origin-center hidden" />
+                <span id="comp-orig-placeholder" class="text-xs text-slate-500">Original preview</span>
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3 flex flex-col">
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="font-semibold text-emerald-300">Output (Zoomed)</span>
+                <span id="comp-out-size" class="text-emerald-300">—</span>
+              </div>
+              <div class="checkerboard rounded-lg flex-1 min-h-[260px] overflow-auto flex items-center justify-center p-2">
+                <img id="comp-out-img" alt="Compressed output preview" class="max-h-[340px] rounded transition-transform origin-center hidden" />
+                <span id="comp-out-placeholder" class="text-xs text-slate-500">Compressed output</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: PASSPORT PHOTO SHEET -->
+      <div id="panel-passport" class="tool-panel glass-panel rounded-2xl p-4 sm:p-6 hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4">
+            <label class="dropzone rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer">
+              <span class="text-sm font-semibold text-sky-300">Upload portrait photo</span>
+              <span class="text-xs text-slate-400 mt-1">Auto-centered on white 300 DPI sheet</span>
+              <input id="pp-file" type="file" accept="image/*" class="hidden" onchange="handlePassportFile(this.files[0])" />
+            </label>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" class="preset-chip active rounded-lg border border-slate-700 py-2 text-xs text-slate-200" onclick="setPassportPreset('india', 'sheet', this)">India 35×45mm (6×)</button>
+              <button type="button" class="preset-chip rounded-lg border border-slate-700 py-2 text-xs text-slate-200" onclick="setPassportPreset('us', 'sheet', this)">US 2×2in (4×)</button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="pp-standard" class="block text-xs font-medium text-slate-300 mb-1">Standard</label>
+                <select id="pp-standard" onchange="renderPassportSheet()" class="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 text-sm text-white">
+                  <option value="india">India (35 × 45 mm)</option>
+                  <option value="us">US Visa (2 × 2 in)</option>
+                </select>
+              </div>
+              <div>
+                <label for="pp-layout" class="block text-xs font-medium text-slate-300 mb-1">Layout</label>
+                <select id="pp-layout" onchange="renderPassportSheet()" class="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 text-sm text-white">
+                  <option value="sheet">4×6 Print Sheet</option>
+                  <option value="single">Single Passport</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="space-y-3 rounded-xl bg-slate-950/50 border border-slate-800 p-3.5">
+              <div>
+                <div class="flex justify-between text-xs text-slate-300 mb-1">
+                  <span>Crop Zoom</span>
+                  <span id="pp-zoom-val">1.00×</span>
+                </div>
+                <input id="pp-zoom" type="range" min="1" max="2.2" step="0.05" value="1" oninput="updateSliderLabels(); renderPassportSheet()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-slate-300 mb-1">
+                  <span>Horizontal Offset (X)</span>
+                  <span id="pp-x-val">0%</span>
+                </div>
+                <input id="pp-x" type="range" min="-35" max="35" value="0" oninput="updateSliderLabels(); renderPassportSheet()" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-xs text-slate-300 mb-1">
+                  <span>Vertical Offset (Y)</span>
+                  <span id="pp-y-val">0%</span>
+                </div>
+                <input id="pp-y" type="range" min="-35" max="35" value="0" oninput="updateSliderLabels(); renderPassportSheet()" class="w-full" />
+              </div>
+            </div>
+
+            <a id="pp-download" download="passport-sheet-300dpi.jpg" class="inline-flex w-full justify-center rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold py-2.5 px-4 text-sm pointer-events-none opacity-50 transition">
+              Download 300 DPI Sheet
+            </a>
+          </div>
+
+          <div class="lg:col-span-7 rounded-xl border border-slate-800 bg-slate-950/70 p-4 flex flex-col items-center justify-center min-h-[320px]">
+            <canvas id="pp-canvas" class="max-w-full max-h-[420px] rounded-lg border border-slate-700 bg-white"></canvas>
+            <p class="text-xs text-slate-400 mt-2">Print at 100% scale (no "fit to page") on 4×6 glossy paper.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: JPG TO PDF -->
+      <div id="panel-pdf" class="tool-panel glass-panel rounded-2xl p-4 sm:p-6 hidden">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-5 space-y-4">
+            <label class="dropzone rounded-xl p-5 flex flex-col items-center justify-center text-center cursor-pointer">
+              <span class="text-sm font-semibold text-sky-300">Select one or more images</span>
+              <span class="text-xs text-slate-400 mt-1">Merged into an A4 PDF locally via jsPDF 4.2.1</span>
+              <input id="pdf-files" type="file" accept="image/*" multiple class="hidden" onchange="handlePdfFiles(this.files)" />
+            </label>
+
+            <div>
+              <label for="pdf-filename" class="block text-xs font-medium text-slate-300 mb-1">Output PDF Name</label>
+              <input id="pdf-filename" type="text" value="application-docs" class="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2 text-sm text-white" />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs text-slate-300">
+                <span id="pdf-progress-label">Idle</span>
+                <span id="pdf-progress-pct">0%</span>
+              </div>
+              <div class="h-2.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                <div id="pdf-progress-bar" class="h-full w-0 bg-gradient-to-r from-sky-400 to-indigo-400 transition-all duration-200"></div>
+              </div>
+            </div>
+
+            <button type="button" onclick="exportImagesToPdf()" class="w-full rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold py-2.5 px-4 text-sm transition">
+              Build &amp; Download PDF
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-semibold text-white">Page Queue (<span id="pdf-count">0</span>)</h2>
+              <button type="button" onclick="clearPdfQueue()" class="text-xs text-slate-400 hover:text-white">Clear All</button>
+            </div>
+            <ul id="pdf-queue" class="space-y-2 max-h-[320px] overflow-y-auto text-xs">
+              <li class="text-slate-500">No pages queued yet.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: GST CALCULATOR -->
+      <div id="panel-gst" class="tool-panel glass-panel rounded-2xl p-4 sm:p-6 hidden">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+          <div>
+            <label for="gst-amount" class="block text-xs font-medium text-slate-300 mb-1">Base / Invoice Amount (₹)</label>
+            <input id="gst-amount" type="number" min="0" value="10000" oninput="calculateGst()" class="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label for="gst-slab" class="block text-xs font-medium text-slate-300 mb-1">GST Slab (%)</label>
+            <select id="gst-slab" onchange="calculateGst()" class="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2.5 text-sm text-white">
+              <option value="5">5% Slab</option>
+              <option value="12">12% Slab</option>
+              <option value="18" selected>18% Slab</option>
+              <option value="28">28% Slab</option>
+            </select>
+          </div>
+          <div>
+            <label for="gst-mode" class="block text-xs font-medium text-slate-300 mb-1">Mode</label>
+            <select id="gst-mode" onchange="calculateGst()" class="w-full rounded-lg bg-slate-950/80 border border-slate-700 px-3 py-2.5 text-sm text-white">
+              <option value="exclusive">Exclusive (Add GST)</option>
+              <option value="inclusive">Inclusive (Remove GST)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <div class="text-xs text-slate-400">Net Amount</div>
+            <div id="gst-net" class="text-xl font-extrabold text-white mt-1">₹10,000.00</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <div class="text-xs text-slate-400">Total GST</div>
+            <div id="gst-total-tax" class="text-xl font-extrabold text-sky-300 mt-1">₹1,800.00</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <div class="text-xs text-slate-400">CGST / SGST (Each)</div>
+            <div id="gst-split" class="text-xl font-extrabold text-indigo-300 mt-1">₹900.00</div>
+          </div>
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+            <div class="text-xs text-slate-400">Final Payable</div>
+            <div id="gst-final" class="text-xl font-extrabold text-emerald-300 mt-1">₹11,800.00</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 5: YOUTUBE THUMBNAIL DOWNLOADER -->
+      <div id="panel-yt" class="tool-panel glass-panel rounded-2xl p-4 sm:p-6 hidden space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input id="yt-url" type="text" placeholder="Paste YouTube watch, share, or Shorts URL..." class="flex-1 rounded-xl bg-slate-950/80 border border-slate-700 px-4 py-2.5 text-sm text-white" />
+          <button type="button" onclick="fetchYtThumbnails()" class="rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold px-5 py-2.5 text-sm transition">
+            Fetch Thumbnails
+          </button>
+        </div>
+        <div id="yt-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- 3) Cross-Tool 'More Tools / Subpage Hub' Strip -->
+    <section id="subpage-hub" class="glass-panel rounded-2xl p-5 space-y-3">
+      <div class="flex items-center justify-between flex-wrap gap-2">
+        <h2 class="text-base sm:text-lg font-bold text-white">More Tools &amp; Dedicated Intent Pages</h2>
+        <span class="text-xs text-slate-400">Static routes for programmatic SEO indexing</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <a href="/compress-50kb.html" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
+          <div class="text-sm font-semibold text-sky-300">Compress 50KB</div>
+          <p class="text-xs text-slate-400 mt-1">/compress-50kb.html</p>
+        </a>
+        <a href="/passport-photo.html" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
+          <div class="text-sm font-semibold text-sky-300">Passport Photo</div>
+          <p class="text-xs text-slate-400 mt-1">/passport-photo.html</p>
+        </a>
+        <a href="/jpg-to-pdf.html" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
+          <div class="text-sm font-semibold text-sky-300">JPG to PDF</div>
+          <p class="text-xs text-slate-400 mt-1">/jpg-to-pdf.html</p>
+        </a>
+        <a href="/gst-calculator.html" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
+          <div class="text-sm font-semibold text-sky-300">GST Calculator</div>
+          <p class="text-xs text-slate-400 mt-1">/gst-calculator.html</p>
+        </a>
+        <a href="/youtube-thumbnail.html" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
+          <div class="text-sm font-semibold text-sky-300">YT Thumbnail</div>
+          <p class="text-xs text-slate-400 mt-1">/youtube-thumbnail.html</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- Mid-Page Ad Placeholder (Monetag In-Page Push / AdSense Display) -->
+    <div class="ad-slot rounded-xl px-4 py-3 text-center text-xs" data-ad-position="mid-content">
+      <strong class="text-slate-300">Ad Slot — In-Content Display / Monetag In-Page Push</strong>
+      <span class="block text-[11px] text-slate-400 mt-0.5">Keep below the primary tool canvas so users can complete actions without friction.</span>
+    </div>
+
+    <!-- 5) Long-Form SEO Section Below the Fold -->
+    <section class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="glass-panel rounded-2xl p-5 lg:col-span-2 space-y-3">
+          <h2 class="text-xl font-bold text-white">How to Prepare Exam &amp; Business Files in 3 Steps</h2>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-slate-300">
+            <li><strong class="text-white">Pick your mode:</strong> Choose Exact KB compression, 300 DPI passport sheets, A4 PDF merging, GST math, or thumbnail extraction.</li>
+            <li><strong class="text-white">Fine-tune with presets:</strong> Apply 20KB/50KB/100KB targets or adjust crop zoom and X/Y offsets while inspecting the zoomed preview.</li>
+            <li><strong class="text-white">Export locally:</strong> Download the generated JPEG or PDF straight from your browser—nothing is uploaded to an external server.</li>
+          </ol>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-5 space-y-2">
+          <span class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Before / After Impact</span>
+          <h3 class="text-base font-bold text-white">Portal-Ready Size Control</h3>
+          <p class="text-xs text-slate-300">
+            <strong class="text-white">Before:</strong> 2.4 MB smartphone scan rejected by exam portal.
+          </p>
+          <p class="text-xs text-slate-300">
+            <strong class="text-emerald-300">After:</strong> ~46 KB JPEG with binary-search quality tuning and side-by-side zoom verification.
+          </p>
+        </div>
+      </div>
+
+      <!-- Supported Formats Matrix -->
+      <div class="glass-panel rounded-2xl p-5 overflow-x-auto">
+        <h2 class="text-lg font-bold text-white mb-3">Supported Formats &amp; Standards</h2>
+        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 text-slate-400">
+              <th class="py-2.5 pr-4">Tool</th>
+              <th class="py-2.5 pr-4">Input</th>
+              <th class="py-2.5 pr-4">Output</th>
+              <th class="py-2.5">Privacy</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-800/70 text-slate-200">
+            <tr>
+              <td class="py-2.5 pr-4 font-medium">Exact KB Compressor</td>
+              <td class="py-2.5 pr-4">JPG, PNG, WebP</td>
+              <td class="py-2.5 pr-4">JPEG / WebP (target KB)</td>
+              <td class="py-2.5 text-emerald-300">Local Canvas</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium">Passport Sheet</td>
+              <td class="py-2.5 pr-4">Portrait JPG/PNG</td>
+              <td class="py-2.5 pr-4">35×45mm / 2×2in @ 300 DPI</td>
+              <td class="py-2.5 text-emerald-300">Local Canvas</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium">JPG to PDF</td>
+              <td class="py-2.5 pr-4">Multiple Images</td>
+              <td class="py-2.5 pr-4">A4 PDF (jsPDF 4.2.1)</td>
+              <td class="py-2.5 text-emerald-300">Local Memory</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 pr-4 font-medium">GST Calculator</td>
+              <td class="py-2.5 pr-4">INR Amount &amp; Slab</td>
+              <td class="py-2.5 pr-4">Net, CGST, SGST, Total</td>
+              <td class="py-2.5 text-emerald-300">Client Math</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="glass-panel rounded-2xl p-5 space-y-2.5">
+        <h2 class="text-lg font-bold text-white mb-2">Frequently Asked Questions</h2>
+        <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">Can I host this on a private GitHub repo and still serve the site publicly?</summary>
+          <p class="text-xs text-slate-300 mt-2">Yes—connect a private GitHub repository to Cloudflare Pages, Vercel, or Netlify. Note that browser-side HTML/JS is always inspectable in DevTools.</p>
+        </details>
+        <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">Are my photos or PDFs uploaded to a server?</summary>
+          <p class="text-xs text-slate-300 mt-2">No. Compression, passport cropping, and PDF generation execute strictly inside your browser.</p>
+        </details>
+        <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">Does Monetag affect future AdSense eligibility?</summary>
+          <p class="text-xs text-slate-300 mt-2">Aggressive popunders or redirects can hurt user experience and review outcomes. Test non-intrusive units and check your ad network's current policies.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- 6) Footer with Legal Modals -->
+  <footer class="border-t border-slate-800 bg-[#080c18] mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+      <p>© 2026 QuickTools India • Local-only browser processing.</p>
+      <div class="flex flex-wrap gap-4">
+        <button type="button" onclick="openLegal('about')" class="hover:text-white">About Us</button>
+        <button type="button" onclick="openLegal('contact')" class="hover:text-white">Contact</button>
+        <button type="button" onclick="openLegal('privacy')" class="hover:text-white">Privacy Policy</button>
+        <button type="button" onclick="openLegal('terms')" class="hover:text-white">Terms of Service</button>
+        <button type="button" onclick="openLegal('disclaimer')" class="hover:text-white">Disclaimer</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Legal Modal -->
+  <div id="legal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 p-4" onclick="if(event.target===this) closeLegal()">
+    <div class="glass-panel rounded-2xl max-w-xl w-full max-h-[85vh] overflow-y-auto p-6 relative">
+      <button type="button" onclick="closeLegal()" class="absolute top-4 right-4 rounded-lg bg-slate-800 px-2.5 py-1 text-xs text-white">✕</button>
+      <div id="legal-content" class="space-y-3 text-sm text-slate-300"></div>
+    </div>
+  </div>
+
+  <script>
+    // State for client-side tools
+    let compressSourceImg = null;
+    let compressOrigBytes = 0;
+    let passportSourceImg = null;
+    let pdfItems = [];
+
+    function showToast(message) {
+      const el = document.getElementById('toast-msg');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.tool-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${tabId}`);
+      });
+    }
+
+    function updateSliderLabels() {
+      const q = document.getElementById('comp-quality').value;
+      const s = document.getElementById('comp-scale').value;
+      const z = parseFloat(document.getElementById('comp-zoom').value);
+      document.getElementById('comp-quality-val').textContent = `${q}%`;
+      document.getElementById('comp-scale-val').textContent = `${s}%`;
+      document.getElementById('comp-zoom-val').textContent = `${z.toFixed(2).replace(/\.00$/, '')}×`;
+
+      const origImg = document.getElementById('comp-orig-img');
+      const outImg = document.getElementById('comp-out-img');
+      origImg.style.transform = `scale(${z})`;
+      outImg.style.transform = `scale(${z})`;
+
+      document.getElementById('pp-zoom-val').textContent = `${parseFloat(document.getElementById('pp-zoom').value).toFixed(2)}×`;
+      document.getElementById('pp-x-val').textContent = `${document.getElementById('pp-x').value}%`;
+      document.getElementById('pp-y-val').textContent = `${document.getElementById('pp-y').value}%`;
+    }
+
+    function setCompressPreset(kb, btn) {
+      document.getElementById('comp-target-kb').value = kb;
+      document.querySelectorAll('#panel-compress .preset-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      runCompression();
+    }
+
+    function handleCompressFile(file) {
+      if (!file) return;
+      compressOrigBytes = file.size;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          compressSourceImg = img;
+          const origEl = document.getElementById('comp-orig-img');
+          origEl.src = e.target.result;
+          origEl.classList.remove('hidden');
+          document.getElementById('comp-orig-placeholder').classList.add('hidden');
+          document.getElementById('comp-orig-size').textContent = `${(file.size / 1024).toFixed(1)} KB`;
+          runCompression();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function runCompression() {
+      if (!compressSourceImg) return;
+      const targetKB = Math.max(5, parseFloat(document.getElementById('comp-target-kb').value) || 50);
+      const mime = document.getElementById('comp-format').value;
+      const maxQ = (parseFloat(document.getElementById('comp-quality').value) || 92) / 100;
+      const scale = (parseFloat(document.getElementById('comp-scale').value) || 100) / 100;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(compressSourceImg.width * scale));
+      canvas.height = Math.max(1, Math.round(compressSourceImg.height * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(compressSourceImg, 0, 0, canvas.width, canvas.height);
+
+      // Binary search quality to stay under targetKB
+      let lo = 0.05;
+      let hi = maxQ;
+      let bestUrl = canvas.toDataURL(mime, lo);
+      let bestKB = Math.round((bestUrl.length * 3 / 4) / 1024);
+
+      for (let i = 0; i < 8; i++) {
+        const mid = (lo + hi) / 2;
+        const candidate = canvas.toDataURL(mime, mid);
+        const kb = Math.round((candidate.length * 3 / 4) / 1024);
+        if (kb <= targetKB) {
+          bestUrl = candidate;
+          bestKB = kb;
+          lo = mid;
+        } else {
+          hi = mid;
+        }
+      }
+
+      const outEl = document.getElementById('comp-out-img');
+      outEl.src = bestUrl;
+      outEl.classList.remove('hidden');
+      document.getElementById('comp-out-placeholder').classList.add('hidden');
+      document.getElementById('comp-out-size').textContent = `${bestKB} KB`;
+
+      const dl = document.getElementById('comp-download');
+      dl.href = bestUrl;
+      dl.download = mime === 'image/webp' ? 'compressed-image.webp' : 'compressed-image.jpg';
+      dl.classList.remove('pointer-events-none', 'opacity-50');
+
+      const origKB = (compressOrigBytes / 1024).toFixed(1);
+      document.getElementById('comp-metrics').textContent =
+        `Original: ${origKB} KB → Output: ${bestKB} KB (Target ≤ ${targetKB} KB, ${canvas.width}×${canvas.height}px)`;
+    }
+
+    // Passport Photo Sheet
+    function setPassportPreset(standard, layout, btn) {
+      document.getElementById('pp-standard').value = standard;
+      document.getElementById('pp-layout').value = layout;
+      document.querySelectorAll('#panel-passport .preset-chip').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderPassportSheet();
+    }
+
+    function handlePassportFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          passportSourceImg = img;
+          renderPassportSheet();
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function renderPassportSheet() {
+      const canvas = document.getElementById('pp-canvas');
+      const ctx = canvas.getContext('2d');
+      const standard = document.getElementById('pp-standard').value;
+      const layout = document.getElementById('pp-layout').value;
+      const zoom = parseFloat(document.getElementById('pp-zoom').value) || 1;
+      const offX = (parseFloat(document.getElementById('pp-x').value) || 0) / 100;
+      const offY = (parseFloat(document.getElementById('pp-y').value) || 0) / 100;
+
+      const pw = standard === 'india' ? 413 : 600;
+      const ph = standard === 'india' ? 531 : 600;
+
+      const drawPhoto = (x, y, w, h) => {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(x, y, w, h);
+        if (passportSourceImg) {
+          const targetRatio = w / h;
+          const srcRatio = passportSourceImg.width / passportSourceImg.height;
+          let sw = passportSourceImg.width;
+          let sh = passportSourceImg.height;
+          if (srcRatio > targetRatio) {
+            sw = sh * targetRatio;
+          } else {
+            sh = sw / targetRatio;
+          }
+          sw /= zoom;
+          sh /= zoom;
+          const sx = Math.max(0, Math.min(passportSourceImg.width - sw, (passportSourceImg.width - sw) / 2 + offX * passportSourceImg.width * 0.4));
+          const sy = Math.max(0, Math.min(passportSourceImg.height - sh, (passportSourceImg.height - sh) / 2 + offY * passportSourceImg.height * 0.4));
+          ctx.drawImage(passportSourceImg, sx, sy, sw, sh, x, y, w, h);
+        }
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, w, h);
+      };
+
+      if (layout === 'single') {
+        canvas.width = pw;
+        canvas.height = ph;
+        drawPhoto(0, 0, pw, ph);
+      } else {
+        canvas.width = 1800;
+        canvas.height = 1200;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        const cols = standard === 'india' ? 3 : 2;
+        const rows = 2;
+        const gapX = (canvas.width - cols * pw) / (cols + 1);
+        const gapY = (canvas.height - rows * ph) / (rows + 1);
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            drawPhoto(gapX + c * (pw + gapX), gapY + r * (ph + gapY), pw, ph);
+          }
+        }
+      }
+
+      const dl = document.getElementById('pp-download');
+      if (passportSourceImg) {
+        dl.href = canvas.toDataURL('image/jpeg', 0.95);
+        dl.classList.remove('pointer-events-none', 'opacity-50');
+      }
+    }
+
+    // JPG to PDF
+    function handlePdfFiles(files) {
+      if (!files || !files.length) return;
+      Array.from(files).forEach(f => pdfItems.push(f));
+      renderPdfQueue();
+    }
+
+    function clearPdfQueue() {
+      pdfItems = [];
+      renderPdfQueue();
+      setPdfProgress(0, 'Idle');
+    }
+
+    function movePdfItem(idx, delta) {
+      const target = idx + delta;
+      if (target < 0 || target >= pdfItems.length) return;
+      const temp = pdfItems[idx];
+      pdfItems[idx] = pdfItems[target];
+      pdfItems[target] = temp;
+      renderPdfQueue();
+    }
+
+    function renderPdfQueue() {
+      const list = document.getElementById('pdf-queue');
+      document.getElementById('pdf-count').textContent = pdfItems.length;
+      if (!pdfItems.length) {
+        list.innerHTML = '<li class="text-slate-500">No pages queued yet.</li>';
+        return;
+      }
+      list.innerHTML = pdfItems.map((file, idx) => `
+        <li class="flex items-center justify-between gap-2 rounded-lg border border-slate-800 bg-slate-900/80 px-3 py-2">
+          <span class="truncate text-slate-200">${idx + 1}. ${file.name} (${(file.size / 1024).toFixed(0)} KB)</span>
+          <span class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="movePdfItem(${idx}, -1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700">↑</button>
+            <button type="button" onclick="movePdfItem(${idx}, 1)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700">↓</button>
+          </span>
+        </li>
+      `).join('');
+    }
+
+    function setPdfProgress(pct, label) {
+      document.getElementById('pdf-progress-bar').style.width = `${pct}%`;
+      document.getElementById('pdf-progress-pct').textContent = `${Math.round(pct)}%`;
+      document.getElementById('pdf-progress-label').textContent = label;
+    }
+
+    async function exportImagesToPdf() {
+      if (!pdfItems.length) {
+        showToast('Add at least one image first.');
+        return;
+      }
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        showToast('jsPDF library is still loading. Try again in a moment.');
+        return;
+      }
+
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+
+      for (let i = 0; i < pdfItems.length; i++) {
+        setPdfProgress(((i + 0.5) / pdfItems.length) * 100, `Encoding page ${i + 1} of ${pdfItems.length}...`);
+        const dataUrl = await new Promise((resolve, reject) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.onerror = reject;
+          r.readAsDataURL(pdfItems[i]);
+        });
+        const img = await new Promise((resolve, reject) => {
+          const im = new Image();
+          im.onload = () => resolve(im);
+          im.onerror = reject;
+          im.src = dataUrl;
+        });
+
+        const ratio = Math.min((pageW - 16) / img.width, (pageH - 16) / img.height);
+        const w = img.width * ratio;
+        const h = img.height * ratio;
+        const x = (pageW - w) / 2;
+        const y = (pageH - h) / 2;
+
+        if (i > 0) pdf.addPage();
+        pdf.addImage(dataUrl, 'JPEG', x, y, w, h);
+      }
+
+      const baseName = (document.getElementById('pdf-filename').value || 'application-docs').trim().replace(/[^a-zA-Z0-9-_]/g, '_');
+      pdf.save(`${baseName}.pdf`);
+      setPdfProgress(100, `Exported ${baseName}.pdf`);
+      showToast(`Downloaded ${baseName}.pdf`);
+    }
+
+    // GST Calculator
+    function calculateGst() {
+      const amount = Math.max(0, parseFloat(document.getElementById('gst-amount').value) || 0);
+      const rate = parseFloat(document.getElementById('gst-slab').value) || 18;
+      const mode = document.getElementById('gst-mode').value;
+
+      let net = 0, tax = 0, total = 0;
+      if (mode === 'exclusive') {
+        net = amount;
+        tax = (amount * rate) / 100;
+        total = net + tax;
+      } else {
+        total = amount;
+        net = amount * (100 / (100 + rate));
+        tax = total - net;
+      }
+
+      const fmt = n => '₹' + n.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('gst-net').textContent = fmt(net);
+      document.getElementById('gst-total-tax').textContent = fmt(tax);
+      document.getElementById('gst-split').textContent = fmt(tax / 2);
+      document.getElementById('gst-final').textContent = fmt(total);
+    }
+
+    // YouTube Thumbnail Downloader
+    function fetchYtThumbnails() {
+      const raw = document.getElementById('yt-url').value.trim();
+      const match = raw.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      if (!match) {
+        showToast('Enter a valid YouTube video or Shorts URL.');
+        return;
+      }
+      const id = match[1];
+      const variants = [
+        { title: 'Max HD (1280×720)', file: 'maxresdefault.jpg' },
+        { title: 'SD (640×480)', file: 'sddefault.jpg' },
+        { title: 'HQ (480×360)', file: 'hqdefault.jpg' }
+      ];
+      document.getElementById('yt-grid').innerHTML = variants.map(v => {
+        const src = `https://img.youtube.com/vi/${id}/${v.file}`;
+        return `
+          <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-3 text-center">
+            <img src="${src}" alt="${v.title}" class="w-full rounded-lg mb-2.5 object-cover" />
+            <div class="text-xs font-semibold text-white mb-2">${v.title}</div>
+            <a href="${src}" target="_blank" rel="noopener" class="inline-block rounded-lg bg-sky-400/20 border border-sky-400/40 px-3 py-1.5 text-xs font-semibold text-sky-200 hover:bg-sky-400/30">
+              Open Image
+            </a>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Legal Modals
+    const legalDocs = {
+      about: '<h3 class="text-lg font-bold text-white">About QuickTools India</h3><p>QuickTools India is a static, browser-first utility hub for students, creators, and small businesses needing exact KB compression, passport sheets, PDFs, and GST calculations.</p>',
+      contact: '<h3 class="text-lg font-bold text-white">Contact</h3><p>Replace this placeholder with your support email (e.g., <strong>hello@yourdomain.com</strong>) before publishing ad tags.</p>',
+      privacy: '<h3 class="text-lg font-bold text-white">Privacy Policy</h3><p><strong>Local Processing:</strong> Images and PDFs are processed locally in your browser and are not uploaded to our servers.</p><p><strong>Ads &amp; Cookies:</strong> Third-party ad networks (such as Monetag or Google AdSense) may use cookies or similar identifiers subject to their own privacy notices.</p>',
+      terms: '<h3 class="text-lg font-bold text-white">Terms of Service</h3><p>Tools are provided as-is without warranty. Always verify government portal specifications and tax filings before submission.</p>',
+      disclaimer: '<h3 class="text-lg font-bold text-white">Disclaimer</h3><p>GST calculations are for informational estimates only. Ad slots are placeholders until configured in your publisher dashboard.</p>'
+    };
+
+    function openLegal(key) {
+      document.getElementById('legal-content').innerHTML = legalDocs[key] || '';
+      const modal = document.getElementById('legal-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLegal() {
+      const modal = document.getElementById('legal-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Initialize
+    updateSliderLabels();
+    renderPassportSheet();
+    calculateGst();
+  </script>
+</body>
+</html>
