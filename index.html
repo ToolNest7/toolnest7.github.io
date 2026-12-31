@@ -1542,7 +1542,7 @@
   }
 </script>
 
-  <!-- Monetag ad formats: Vignette, In-Page Push, Multitag.
+  <!-- Monetag ad formats: Vignette, In-Page Push. (Multitag removed to keep the page light; keep sw.js and the verification file in the repo root.)
        Loaded after the page is interactive (or on first user action) so they do not slow the first render. -->
   <script>
   (function () {
@@ -1560,7 +1560,6 @@
       loaded = true;
       add('https://n6wxm.com/vignette.min.js', '12609913');
       add('https://nap5k.com/tag.min.js', '12609916');
-      add('https://quge5.com/88/tag.min.js', '329878', true);
     }
     ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
       window.addEventListener(evt, loadAds, { once: true, passive: true });
