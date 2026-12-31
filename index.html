@@ -7,6 +7,25 @@
   <meta name="description" content="Browser-only online utilities for India: compress images to 20KB/50KB/100KB with live zoom preview, passport photo sheets, JPG to PDF, GST calculator, and YouTube thumbnails." />
   <meta name="keywords" content="compress image to 50kb, passport size photo sheet, jpg to pdf converter, gst calculator india, youtube thumbnail downloader" />
 
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://toolnest7.github.io/" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338bdf8'/%3E%3Cstop offset='1' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='900' text-anchor='middle' fill='%23061024'%3EQT%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#0b1020" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="QuickTools India" />
+  <meta property="og:title" content="QuickTools India — Compress Image to KB, Passport Photo, JPG to PDF &amp; GST Tools" />
+  <meta property="og:description" content="Browser-only online utilities for India: compress images to 20KB/50KB/100KB with live zoom preview, passport photo sheets, JPG to PDF, GST calculator, and YouTube thumbnails." />
+  <meta property="og:url" content="https://toolnest7.github.io/" />
+  <meta property="og:locale" content="en_IN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="QuickTools India — Compress Image to KB, Passport Photo, JPG to PDF &amp; GST Tools" />
+  <meta name="twitter:description" content="Browser-only online utilities for India: compress images to 20KB/50KB/100KB with live zoom preview, passport photo sheets, JPG to PDF, GST calculator, and YouTube thumbnails." />
+
+  <!-- Structured data -->
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "QuickTools India", "url": "https://toolnest7.github.io/", "description": "Free browser-based tools to compress images to a target KB size, make passport photo sheets, convert JPG to PDF, calculate GST and download YouTube thumbnails.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos or PDFs uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compression, passport cropping, and PDF generation run inside your browser, so your files are never uploaded to our servers."}}, {"@type": "Question", "name": "How do I compress an image to 50 KB for an exam form?", "acceptedAnswer": {"@type": "Answer", "text": "Open the Compress KB tool, upload your photo, choose the 50 KB preset and download the result. Check the zoomed before/after preview to make sure the photo is still clear."}}, {"@type": "Question", "name": "What size is an Indian passport photo?", "acceptedAnswer": {"@type": "Answer", "text": "Indian passport photos are usually 35 mm x 45 mm (about 2 x 2 inches for visa applications). Choose the standard in the Passport Sheet tool and print at 100% scale on 4x6 glossy paper."}}, {"@type": "Question", "name": "How do I convert JPG images to a single PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Open the JPG to PDF tool, add your images, reorder them if needed and export one A4 PDF."}}]}]</script>
+
   <!-- Inter font for crisp UI legibility -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -434,28 +453,28 @@
     <section id="subpage-hub" class="glass-panel rounded-2xl p-5 space-y-3">
       <div class="flex items-center justify-between flex-wrap gap-2">
         <h2 class="text-base sm:text-lg font-bold text-white">More Tools &amp; Dedicated Intent Pages</h2>
-        <span class="text-xs text-slate-400">Static routes for programmatic SEO indexing</span>
+        <span class="text-xs text-slate-400">Jump straight to a tool</span>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
-        <a href="/compress-50kb.html" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
+        <a href="#workspace" onclick="switchTab('compress')" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
           <div class="text-sm font-semibold text-sky-300">Compress 50KB</div>
-          <p class="text-xs text-slate-400 mt-1">/compress-50kb.html</p>
+          <p class="text-xs text-slate-400 mt-1">Open tool</p>
         </a>
-        <a href="/passport-photo.html" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
+        <a href="#workspace" onclick="switchTab('passport')" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
           <div class="text-sm font-semibold text-sky-300">Passport Photo</div>
-          <p class="text-xs text-slate-400 mt-1">/passport-photo.html</p>
+          <p class="text-xs text-slate-400 mt-1">Open tool</p>
         </a>
-        <a href="/jpg-to-pdf.html" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
+        <a href="#workspace" onclick="switchTab('pdf')" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
           <div class="text-sm font-semibold text-sky-300">JPG to PDF</div>
-          <p class="text-xs text-slate-400 mt-1">/jpg-to-pdf.html</p>
+          <p class="text-xs text-slate-400 mt-1">Open tool</p>
         </a>
-        <a href="/gst-calculator.html" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
+        <a href="#workspace" onclick="switchTab('gst')" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
           <div class="text-sm font-semibold text-sky-300">GST Calculator</div>
-          <p class="text-xs text-slate-400 mt-1">/gst-calculator.html</p>
+          <p class="text-xs text-slate-400 mt-1">Open tool</p>
         </a>
-        <a href="/youtube-thumbnail.html" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
+        <a href="#workspace" onclick="switchTab('yt')" class="rounded-xl border border-slate-800 bg-slate-950/70 hover:border-sky-400/60 p-3.5 transition block">
           <div class="text-sm font-semibold text-sky-300">YT Thumbnail</div>
-          <p class="text-xs text-slate-400 mt-1">/youtube-thumbnail.html</p>
+          <p class="text-xs text-slate-400 mt-1">Open tool</p>
         </a>
       </div>
     </section>
@@ -525,6 +544,36 @@
         </table>
       </div>
 
+      <!-- Guides -->
+      <div class="glass-panel rounded-2xl p-5 space-y-5" id="guides">
+        <h2 class="text-lg font-bold text-white">Guides for Exam Forms, Passports &amp; Business Documents</h2>
+
+        <article class="space-y-2">
+          <h3 class="text-base font-bold text-sky-300">How to compress a photo or signature to 20 KB, 50 KB or 100 KB</h3>
+          <p class="text-sm text-slate-300">Online exam and job portals (SSC, UPSC, NEET, IBPS, railway and state recruitment) often reject uploads that are over a size limit, usually 20 KB for a signature and 50&ndash;100 KB for a photo. Upload your image, pick the matching KB preset and the tool tunes the JPEG quality until the file fits the limit. Compare the original and compressed preview at high zoom before you download, and keep the original file in case a portal asks for a different size.</p>
+          <ul class="list-disc list-inside text-sm text-slate-300 space-y-1">
+            <li>Crop the photo to the required shape before compressing, so no quality is wasted on empty space.</li>
+            <li>Check the portal's format rules: most accept JPG or JPEG only.</li>
+            <li>If the file is still too large, use the smaller preset or shrink the dimensions first.</li>
+          </ul>
+        </article>
+
+        <article class="space-y-2">
+          <h3 class="text-base font-bold text-sky-300">Indian passport and visa photo sizes</h3>
+          <p class="text-sm text-slate-300">Indian passport photos are normally 35 mm &times; 45 mm with a plain white background and a face that fills most of the frame. Many visa applications ask for 2 &times; 2 inch (51 &times; 51 mm) photos instead. Use the Passport Sheet tool to crop your portrait, choose the standard and arrange several copies on one 4&times;6 inch sheet, then print at 100% scale (not &ldquo;fit to page&rdquo;) on glossy photo paper. Always check the current rules of the office or embassy you are applying to.</p>
+        </article>
+
+        <article class="space-y-2">
+          <h3 class="text-base font-bold text-sky-300">Merge JPG images into one PDF</h3>
+          <p class="text-sm text-slate-300">Scanned certificates, ID proofs and bills often have to go into a single PDF. Add your images, drag them into the order you want and export one A4 PDF. This is handy for job applications, bank KYC, college admissions and loan documents, and the whole process runs inside your browser.</p>
+        </article>
+
+        <article class="space-y-2">
+          <h3 class="text-base font-bold text-sky-300">How GST is calculated in India</h3>
+          <p class="text-sm text-slate-300">GST is charged at slabs of 5%, 12%, 18% and 28% (check the latest rates for your goods or service). To add GST: GST amount = price &times; rate &divide; 100, and total = price + GST amount. To remove GST from a GST-inclusive price: price before GST = total &times; 100 &divide; (100 + rate). For a sale within one state the GST splits equally into CGST and SGST; for a sale between states it is charged as IGST. The GST Calculator shows the net amount, CGST, SGST and total for any amount.</p>
+        </article>
+      </div>
+
       <!-- FAQ Accordion -->
       <div class="glass-panel rounded-2xl p-5 space-y-2.5">
         <h2 class="text-lg font-bold text-white mb-2">Frequently Asked Questions</h2>
@@ -539,6 +588,18 @@
         <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
           <summary class="cursor-pointer text-sm font-semibold text-white">Does Monetag affect future AdSense eligibility?</summary>
           <p class="text-xs text-slate-300 mt-2">Aggressive popunders or redirects can hurt user experience and review outcomes. Test non-intrusive units and check your ad network's current policies.</p>
+        </details>
+        <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">How do I compress an image to 50 KB for an exam form?</summary>
+          <p class="text-xs text-slate-300 mt-2">Open the Compress KB tool, upload your photo, choose the 50 KB preset and download the result. Check the zoomed before/after preview to make sure the photo is still clear.</p>
+        </details>
+        <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">What size is an Indian passport photo?</summary>
+          <p class="text-xs text-slate-300 mt-2">Indian passport photos are usually 35 mm x 45 mm (about 2 x 2 inches for visa applications). Choose the standard in the Passport Sheet tool and print at 100% scale on 4x6 glossy paper.</p>
+        </details>
+        <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">How do I convert JPG images to a single PDF?</summary>
+          <p class="text-xs text-slate-300 mt-2">Open the JPG to PDF tool, add your images, reorder them if needed and export one A4 PDF.</p>
         </details>
       </div>
     </section>
@@ -951,9 +1012,31 @@
   }
 </script>
 
-  <!-- Monetag ad formats: Vignette, In-Page Push, Multitag -->
-  <script>(function(s){s.dataset.zone='12609913',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-  <script>(function(s){s.dataset.zone='12609916',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-  <script src="https://quge5.com/88/tag.min.js" data-zone="329878" async data-cfasync="false"></script>
+  <!-- Monetag ad formats: Vignette, In-Page Push, Multitag.
+       Loaded after the page is interactive (or on first user action) so they do not slow the first render. -->
+  <script>
+  (function () {
+    var loaded = false;
+    function add(src, zone, extra) {
+      var el = document.createElement('script');
+      el.src = src;
+      if (zone) el.dataset.zone = zone;
+      if (extra) el.setAttribute('data-cfasync', 'false');
+      el.async = true;
+      (document.body || document.documentElement).appendChild(el);
+    }
+    function loadAds() {
+      if (loaded) return;
+      loaded = true;
+      add('https://n6wxm.com/vignette.min.js', '12609913');
+      add('https://nap5k.com/tag.min.js', '12609916');
+      add('https://quge5.com/88/tag.min.js', '329878', true);
+    }
+    ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
+      window.addEventListener(evt, loadAds, { once: true, passive: true });
+    });
+    window.addEventListener('load', function () { setTimeout(loadAds, 3000); });
+  })();
+  </script>
 </body>
 </html>
