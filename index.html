@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Browser-only online utilities for India: compress images to 20KB/50KB/100KB, exam photo and signature maker, passport photo sheets, JPG to PDF, GST calculator, watermark remover for your own images, and YouTube thumbnails." />
 
   <!-- Structured data -->
-  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "UploadOK", "url": "https://toolnest7.github.io/", "description": "Free browser-based tools to compress images to a target KB size, resize exam photos and signatures, make passport photo sheets, convert JPG to PDF, calculate GST, remove watermarks from your own images and download YouTube thumbnails.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos or PDFs uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compression, passport cropping, and PDF generation run inside your browser, so your files are never uploaded to our servers."}}, {"@type": "Question", "name": "How do I compress an image to 50 KB for an exam form?", "acceptedAnswer": {"@type": "Answer", "text": "Open the Compress KB tool, upload your photo, choose the 50 KB preset and download the result. Check the zoomed before/after preview to make sure the photo is still clear."}}, {"@type": "Question", "name": "What size is an Indian passport photo?", "acceptedAnswer": {"@type": "Answer", "text": "Indian passport photos are usually 35 mm x 45 mm (about 2 x 2 inches for visa applications). Choose the standard in the Passport Sheet tool and print at 100% scale on 4x6 glossy paper."}}, {"@type": "Question", "name": "How do I convert JPG images to a single PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Open the JPG to PDF tool, add your images, reorder them if needed and export one A4 PDF."}}]}]</script>
+  <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "UploadOK", "url": "https://toolnest7.github.io/", "description": "Free browser-based tools to compress images to a target KB size, resize exam photos and signatures, make passport photo sheets, convert JPG to PDF, calculate GST, remove watermarks from your own images and download YouTube thumbnails.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "inLanguage": "en-IN", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are my photos or PDFs uploaded to a server?", "acceptedAnswer": {"@type": "Answer", "text": "No. Compression, passport cropping, and PDF generation run inside your browser, so your files are never uploaded to our servers."}}, {"@type": "Question", "name": "How do I compress an image to 50 KB for an exam form?", "acceptedAnswer": {"@type": "Answer", "text": "Open the Compress KB tool, upload your photo, choose the 50 KB preset and download the result. Check the zoomed before/after preview to make sure the photo is still clear."}}, {"@type": "Question", "name": "What size is an Indian passport photo?", "acceptedAnswer": {"@type": "Answer", "text": "Indian passport photos are usually 35 mm x 45 mm (about 2 x 2 inches for visa applications). Choose the standard in the Passport Sheet tool and print at 100% scale on 4x6 glossy paper."}}, {"@type": "Question", "name": "How do I convert JPG images to a single PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Open the JPG to PDF tool, add your images, reorder them if needed and export one A4 PDF."}}, {"@type": "Question", "name": "Does the watermark remover work on images from Gemini, ChatGPT or other AI tools?", "acceptedAnswer": {"@type": "Answer", "text": "It works on the visible part of an image from any source, because it edits the pixels you paint over and does not depend on which app made the picture. It does not remove invisible watermarks or hidden metadata that some AI tools add. Only edit images you created or have permission to change."}}, {"@type": "Question", "name": "Will it remove invisible watermarks like SynthID or Content Credentials?", "acceptedAnswer": {"@type": "Answer", "text": "No. It removes only marks you can see and paint over. Invisible watermarks and provenance data are stored in the image data and file details, and this tool leaves them unchanged."}}]}]</script>
 
   <!-- Inter font for crisp UI legibility -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -598,6 +598,42 @@
             </div>
           </div>
         </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-4">
+          <h2 class="text-base font-bold text-white">About this watermark remover</h2>
+
+          <div>
+            <h3 class="text-sm font-semibold text-sky-300">Works on images from any source</h3>
+            <p class="text-xs text-slate-300 mt-1">The tool paints over the pixels you select and fills them in from the surrounding picture. It does not matter which app made the image, so you can use it on your own photos, screenshots, scanned documents, logos, date stamps, text overlays and images made with AI tools such as Gemini, ChatGPT or Midjourney. Anything you can see in the picture, you can paint over.</p>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-semibold text-sky-300">What it removes, and what it does not</h3>
+            <ul class="list-disc list-inside text-xs text-slate-300 mt-1 space-y-1">
+              <li><strong class="text-white">Removes:</strong> visible marks such as logos, stamps, corner icons, sparkle symbols and text on your image.</li>
+              <li><strong class="text-white">Does not remove:</strong> invisible watermarks (for example SynthID) or hidden file information (such as C2PA Content Credentials) that some AI tools add. These are part of the image data and the file details, and this tool does not touch them.</li>
+              <li>Some AI apps now let you switch off the visible mark in their settings before you generate an image, which gives a cleaner result than editing afterwards. Some apps, such as ChatGPT, do not add a visible mark to images at all.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-semibold text-sky-300">Tips for a cleaner result</h3>
+            <ul class="list-disc list-inside text-xs text-slate-300 mt-1 space-y-1">
+              <li>Start with the highest-quality original you have.</li>
+              <li>Paint just past the edges of the mark, but no more than you need.</li>
+              <li>For large marks, work in several small passes and use Undo if a pass looks blurry.</li>
+              <li>Marks on plain sky, walls, paper or gradients come out best. Faces, text and busy patterns can look smudged.</li>
+              <li>Download as PNG to avoid losing more quality.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="text-sm font-semibold text-sky-300">Use it responsibly</h3>
+            <p class="text-xs text-slate-300 mt-1">Only edit images you created or have permission to change. Removing a watermark from someone else&rsquo;s work can break copyright law and the terms of the platform you got it from. If you publish AI-generated images, follow the labelling rules of the site or app where you post, and do not use edited images to mislead people about where they came from.</p>
+          </div>
+
+          <p class="text-[11px] text-slate-500">Your image is processed in your browser and is not uploaded. UploadOK is not affiliated with Google, OpenAI, Anthropic or any AI company. Product names belong to their owners.</p>
+        </div>
       </div>
     </section>
 
@@ -730,6 +766,12 @@
         </article>
 
         <article class="space-y-2">
+          <h3 class="text-base font-bold text-sky-300">How to remove a watermark or logo from your own image</h3>
+          <p class="text-sm text-slate-300">Open the Watermark Remover, upload the image and paint over the mark with the brush. Click &ldquo;Remove painted area&rdquo;, check the result, and undo or repeat with a smaller brush if it looks smudged. Download the finished image as a PNG. This works on any picture you own, including screenshots, product photos and images created with AI tools.</p>
+          <p class="text-sm text-slate-300">It only changes what you can see. Some AI image tools also add invisible watermarks and hidden provenance data to their files, and those stay in the image after you remove a visible mark. Some tools, such as Gemini, now let you turn off the visible mark before you generate, and others, such as ChatGPT, do not add one to images at all. Only edit images you are allowed to change, and follow the rules of the platform where you publish.</p>
+        </article>
+
+        <article class="space-y-2">
           <h3 class="text-base font-bold text-sky-300">Merge JPG images into one PDF</h3>
           <p class="text-sm text-slate-300">Scanned certificates, ID proofs and bills often have to go into a single PDF. Add your images, drag them into the order you want and export one A4 PDF. This is handy for job applications, bank KYC, college admissions and loan documents, and the whole process runs inside your browser.</p>
         </article>
@@ -758,6 +800,14 @@
         <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
           <summary class="cursor-pointer text-sm font-semibold text-white">How do I convert JPG images to a single PDF?</summary>
           <p class="text-xs text-slate-300 mt-2">Open the JPG to PDF tool, add your images, reorder them if needed and export one A4 PDF.</p>
+        </details>
+        <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">Does the watermark remover work on images from Gemini, ChatGPT or other AI tools?</summary>
+          <p class="text-xs text-slate-300 mt-2">It works on the visible part of an image from any source, because it edits the pixels you paint over and does not depend on which app made the picture. It does not remove invisible watermarks or hidden metadata that some AI tools add. Only edit images you created or have permission to change.</p>
+        </details>
+        <details class="rounded-xl border border-slate-800 bg-slate-950/60 p-3.5">
+          <summary class="cursor-pointer text-sm font-semibold text-white">Will it remove invisible watermarks like SynthID or Content Credentials?</summary>
+          <p class="text-xs text-slate-300 mt-2">No. It removes only marks you can see and paint over. Invisible watermarks and provenance data are stored in the image data and file details, and this tool leaves them unchanged.</p>
         </details>
       </div>
     </section>
